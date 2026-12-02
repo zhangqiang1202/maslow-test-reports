@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>MaSlow Web UI 自动化测试报告</title>
+<style>
+body{font-family:-apple-system,"PingFang SC",Arial,sans-serif;background:#0f1419;color:#e9ecef;margin:0;padding:32px;max-width:1500px;margin-inline:auto}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:-.5px} .meta{color:#9aa4ae;font-size:13px;margin-bottom:20px;line-height:1.7}
+.sec-h{font-size:18px;margin:26px 0 12px;border-left:4px solid #e03131;padding-left:10px}
+.mod-h{font-size:15px;margin:22px 0 8px;color:#ced4da}
+.bar{height:14px;border-radius:7px;background:#2a3038;overflow:hidden;margin:8px 0 16px}
+.bar > div{height:100%;background:#2f9e44}
+.stats{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:4px}
+.stats b{font-size:20px} .g{color:#2f9e44} .r{color:#e03131} .o{color:#f08c00} .m{color:#8b949e}
+.conclusion{display:flex;gap:14px;align-items:flex-start;border:1px solid;border-radius:14px;padding:16px 18px;margin:18px 0}
+.conclusion strong{display:block;font-size:18px;margin-bottom:5px}.conclusion p{margin:0;color:#c8d0d7;line-height:1.6;font-size:13px}
+.conclusion-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none}
+.conclusion.failed{background:#2a161b;border-color:#6b252b}.conclusion.failed .conclusion-icon{background:#e03131;color:#fff}
+.conclusion.warning{background:#2b2416;border-color:#6b501d}.conclusion.warning .conclusion-icon{background:#f08c00;color:#17120a}
+.conclusion.passed{background:#14271f;border-color:#245f43}.conclusion.passed .conclusion-icon{background:#2f9e44;color:#fff}
+.scope-note{border:1px solid #725c1d;background:#2b2514;border-radius:12px;padding:13px 15px;margin:12px 0;color:#ffe8a1;font-size:13px;line-height:1.65}.scope-note strong{display:block;color:#fff3bf;margin-bottom:4px}.scope-note ul{margin:5px 0 0 20px;padding:0}
+.reading-guide{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 18px;color:#aeb7c0;font-size:12px}
+.reading-guide span{background:#1b2229;border:1px solid #2d3740;border-radius:99px;padding:6px 10px}
+.coverage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.coverage-grid>div{background:#181e24;border:1px solid #29323b;border-radius:10px;padding:12px;min-width:0}.coverage-grid small,.coverage-grid strong{display:block}.coverage-grid small{color:#8b949e;font-size:10px}.coverage-grid strong{margin-top:5px;font-size:18px}.coverage-grid p{margin:5px 0 0;color:#aeb7c0;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.card{background:#181e24;border:1px solid #29323b;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.card.fail{border-color:#5c1f1f;background:#24161a}
+.failure-common-cause{margin:0 0 14px;padding:14px 16px;border-left:4px solid #e03131;border-radius:10px;background:#32181e;color:#ffd6da}
+.failure-common-cause strong{font-size:15px}.failure-common-cause p{margin:6px 0 0;font-size:13px;font-weight:650;line-height:1.7}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.technical-case-name{display:block;color:#69747e;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;margin:-5px 0 10px;overflow-wrap:anywhere}
+.badge{font-size:11px;color:#fff;border-radius:999px;padding:2px 9px;font-weight:600}
+.dur{color:#8b949e;font-size:11px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #262c33;vertical-align:top}
+td.no{width:36px;color:#8b949e} img{width:150px;border-radius:6px;border:1px solid #30363d}
+.timeline{width:105px;white-space:nowrap;color:#adb5bd}
+img.last-shot{width:260px}
+.muted{color:#6c757d;font-size:12px}
+.overview{margin:0 0 14px} .overview th{color:#9aa4ae;font-weight:600}
+.overview a{color:#74c0fc;text-decoration:none}
+.skip-reason{color:#f08c00;font-size:12px}
+.skip-box{background:#3a2a10;border:1px solid #5c4419;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13px;color:#ffd8a8}
+.repro{background:#2a161b;border:1px solid #5c1f1f;border-radius:10px;padding:12px 14px;margin:10px 0}
+.repro-title{font-weight:700;color:#ff8787;margin-bottom:8px}
+.repro-row{margin:6px 0;font-size:13px} .repro-row ol{margin:4px 0 4px 20px;padding:0}
+.error-summary{margin-top:5px;padding:10px 12px;border-radius:8px;background:#3a1b21;border-left:3px solid #ff6b6b;color:#ffd4d7;font-weight:650;line-height:1.6}
+.parameter-card{display:grid;gap:7px;background:#14232e;border:1px solid #2b5067;border-radius:9px;padding:11px 12px;margin:9px 0 12px}
+.parameter-card>strong{color:#8bd3ff;font-size:13px}.parameter-card>div{display:grid;grid-template-columns:120px 1fr;gap:10px;font-size:12px}
+.parameter-card b{color:#96a5b1}.parameter-card span{color:#e4edf4;overflow-wrap:anywhere}
+.outcome-card{display:grid;gap:7px;background:#14271f;border:1px solid #245f43;border-radius:9px;padding:11px 12px;margin:9px 0 12px}
+.outcome-card>div{display:grid;grid-template-columns:120px 1fr;gap:10px;font-size:12px}
+.outcome-card b{color:#86e3ae}.outcome-card span{color:#e4f4eb;overflow-wrap:anywhere}
+details{margin-top:8px} summary{cursor:pointer;color:#74c0fc;font-size:13px}
+.technical-details{border-top:1px dashed #3b444d;padding-top:7px;margin-top:12px}
+.step-list{display:grid;gap:8px;margin-top:10px}
+.step-detail{margin:0;border:1px solid #303943;border-radius:9px;background:#12181e;overflow:hidden}
+.step-detail>summary{display:flex;align-items:center;gap:9px;padding:10px 12px;list-style:none;color:#dce3e9;min-height:42px}
+.step-detail>summary::-webkit-details-marker{display:none}
+.step-detail>summary:after{content:'展开';margin-left:8px;color:#74c0fc;font-size:11px}
+.step-detail[open]>summary:after{content:'收起'}
+.step-number{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:#263541;color:#74c0fc;font-weight:700;flex:none}
+.step-time{margin-left:auto;color:#8b949e;font-size:11px;white-space:nowrap}
+.step-content{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,260px);gap:16px;padding:12px;border-top:1px solid #29323b;align-items:start}
+.step-content p{margin:5px 0 0;line-height:1.6}
+.step-business-map{display:grid;gap:5px;margin-top:10px;padding:10px;border-left:3px solid #4c8ed9;border-radius:8px;background:#17212a;font-size:12px;line-height:1.5}
+.step-business-map span{overflow-wrap:anywhere} .step-business-map b{color:#9ec7f3}
+.screenshot-note{display:block;margin-top:6px;color:#f1c27d;font-size:11px;font-weight:700}
+.assertion-detail{display:grid;gap:5px;margin-top:10px;padding:10px;border-radius:8px;background:#17212a;font-size:12px;line-height:1.5}
+.assertion-detail.passed{border-left:3px solid #2f9e44} .assertion-detail.failed{border-left:3px solid #e03131}
+.assertion-detail span{overflow-wrap:anywhere} .assertion-detail b{color:#fff}
+.screenshot-button{position:relative;z-index:1;display:inline-block;min-height:44px;border:0;background:transparent;padding:0;cursor:zoom-in;color:#fff;text-align:left;touch-action:manipulation}
+.screenshot-button img{display:block;width:180px;max-width:100%;height:auto}
+.screenshot-button span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.72);padding:3px 7px;border-radius:5px;font-size:10px;opacity:.9}
+.last-shot-button img{width:260px}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:28px;pointer-events:none}
+.lightbox.open{display:flex;pointer-events:auto}
+.lightbox img{width:auto;max-width:94vw;max-height:88vh;border:0;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.lightbox-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:1px solid #59636d;border-radius:50%;background:#171d22;color:#fff;font-size:28px;cursor:pointer}
+.lightbox-caption{position:absolute;left:20px;right:20px;bottom:10px;text-align:center;color:#d8dee4;font-size:12px}
+pre{background:#0f1216;padding:10px;border-radius:8px;font-size:12px;overflow:auto;white-space:pre-wrap;margin:4px 0}
+pre.err{color:#ff8787;border:1px solid #5c1f1f}
+.defect-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.defect-head button{background:#087f5b;color:#fff;border:0;border-radius:7px;padding:7px 12px;cursor:pointer}.defect-template{max-height:260px;color:#dbe4ec;border:1px solid #303b45}
+.report-nav{position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;background:rgba(15,20,25,.94);backdrop-filter:blur(12px);padding:12px 0;margin:10px 0 20px;border-bottom:1px solid #27313a}
+.report-nav input{min-width:280px;flex:1;background:#181e24;color:#e9ecef;border:1px solid #303b45;border-radius:9px;padding:10px 12px;outline:none}
+.report-nav button{background:#202830;color:#cbd3da;border:1px solid #303b45;border-radius:8px;padding:9px 13px;cursor:pointer}
+.report-nav button.active{background:#087f5b;border-color:#087f5b;color:#fff}
+.report-item.filtered{display:none!important}
+.diagnostics{background:#181e24;border:1px solid #29323b;border-radius:14px;padding:18px;margin:20px 0}
+.diagnostics-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.diagnostics h2{font-size:17px;margin:0 0 5px}.diagnostics p{color:#8b949e;font-size:12px;margin:0}
+.diagnostic-total{padding:7px 11px;border-radius:99px;font-size:12px;white-space:nowrap}.diagnostic-total.safe{background:#173c2c;color:#69db9c}.diagnostic-total.danger{background:#4b2025;color:#ff8787}
+.diagnostic-stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.diagnostic-stats span{background:#202830;border-radius:8px;padding:8px 10px;font-size:11px;color:#aeb7c0}.diagnostic-stats b{margin-left:8px;color:#fff;font-size:15px}
+.diagnostic-table{overflow:auto}.diagnostic-type{color:#ff8787;font-weight:700;white-space:nowrap}.diagnostic-excerpt{max-height:130px;min-width:260px;color:#ffb3b3}
+.diagnostic-empty{background:#12181e;border-radius:8px;padding:13px;color:#8fa39a;font-size:12px}.diagnostic-note{margin-top:10px!important}
+@media(max-width:720px){body{padding:14px}h1{font-size:22px}.stats,.coverage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.conclusion{padding:14px}.reading-guide{display:grid}.report-nav{flex-wrap:wrap}.report-nav input{min-width:100%;order:-1}.report-nav button{flex:1;padding:10px 7px;min-height:44px}.card{padding:13px}.card h2{align-items:flex-start}.dur{width:100%;margin-left:0}.parameter-card>div,.outcome-card>div{grid-template-columns:1fr;gap:3px}table{display:block;overflow:auto;-webkit-overflow-scrolling:touch}img.last-shot{max-width:100%;height:auto}.defect-head{align-items:flex-start;flex-direction:column;gap:8px}.defect-head button{width:100%;min-height:42px}.step-content{grid-template-columns:1fr}.step-time{width:100%;margin-left:33px}.step-detail>summary{flex-wrap:wrap}.screenshot-button,.screenshot-button img{width:100%}.lightbox{padding:12px}.lightbox-close{right:10px;top:10px}}
+</style></head><body>
+<h1>MaSlow Web UI 自动化测试报告</h1>
+<div class="meta">运行ID：20261202-235931-bf0df9 · 执行时间：2026-12-02 23:59:41 · 总耗时：8.70s<br>
+执行端：Chromium 浏览器 · 测试平台：Web · Python：3.15.2</div>
+<div class="stats"><span>总用例 <b>1</b></span><span style="color:#60a5fa">Web <b>1</b></span><span style="color:#a78bfa">App <b>0</b></span><span class="g">通过 <b>1</b></span><span class="r">失败 <b>0</b></span><span class="o">跳过 <b>0</b></span><span class="m">通过率 <b>100.0%</b></span></div>
+<div class="bar"><div style="width:100.0%"></div></div>
+<section class="conclusion passed" aria-label="本轮测试结论"><span class="conclusion-icon">✓</span><div><strong>本轮测试通过</strong><p>全部已执行用例符合预期；结论只适用于下方列出的实际覆盖范围。</p></div></section>
+<section class="scope-note" aria-label="本轮覆盖边界"><strong>本轮实际覆盖：本轮仅覆盖 CMS 登录页与登录链路</strong><span>模块：核心工作流</span><ul><li>未覆盖登录后的后台首页与任何实际业务模块</li></ul></section>
+<section class="coverage-grid" aria-label="本轮需求与风险覆盖">
+<div><small>覆盖需求</small><strong>1</strong><p>TESTOPS-WEB-ACCEPTANCE</p></div>
+<div><small>覆盖风险</small><strong>1</strong><p>critical 1</p></div>
+<div><small>测试数据</small><strong>1</strong><p>isolated_testops_admin</p></div>
+<div><small>步骤 Oracle</small><strong>0/3</strong><p>实际执行断言 / 计划逐步骤验收标准</p></div>
+</section>
+<div class="reading-guide" aria-label="报告阅读说明"><span>红色表示失败</span><span>点击截图可查看大图</span><span>堆栈与原始日志在“研发排查”中</span></div>
+<section class="diagnostics"><div class="diagnostics-head"><div><h2>Web 浏览器执行环境</h2><p>使用 Chromium 真实页面执行；每一步记录 DOM 断言、地址、截图与登录状态。</p></div><strong class="diagnostic-total safe">Web UI</strong></div></section>
+<div class="report-nav"><input id="report-search" aria-label="搜索测试用例" placeholder="搜索用例、标题或模块"><button type="button" class="active" data-filter="all">全部</button><button type="button" data-filter="failed">失败 0</button><button type="button" data-filter="skipped">跳过 0</button><button type="button" data-filter="passed">通过 1</button><button type="button" data-expand="open">展开步骤</button><button type="button" data-expand="close">收起步骤</button></div>
+<h2 class="sec-h">失败用例：0</h2>
+<h2 class="sec-h" style="border-left-color:#74c0fc">按模块分组</h2>
+<h3 class="mod-h">模块：核心工作流 <span class="muted">（1 条）</span></h3><table class="overview"><thead><tr><th>用例</th><th>标题</th><th>平台</th><th>状态</th><th>耗时</th><th>步骤</th><th>跳过原因</th></tr></thead><tbody><tr class="report-item" data-report-item data-status="passed" data-search="test_primary_workflows_click_refresh_and_navigation 测试数据、执行、报告和缺陷中心核心按钮可用 核心工作流"><td><a href="#c_test_primary_workflows_click_refresh_and_navigation">test_primary_workflows_click_refresh_and_navigation</a></td><td>测试数据、执行、报告和缺陷中心核心按钮可用</td><td><span class="badge" style="background:#2563eb">Web</span></td><td><span class="badge" style="background:#2f9e44">通过</span></td><td>8.70s</td><td>0</td><td>-</td></tr></tbody></table><section class="card report-item" data-report-item data-status="passed" data-search="test_primary_workflows_click_refresh_and_navigation 测试数据、执行、报告和缺陷中心核心按钮可用 核心工作流" id="c_test_primary_workflows_click_refresh_and_navigation"><h2>测试数据、执行、报告和缺陷中心核心按钮可用 <span class="badge" style="background:#2563eb">Web</span> <span class="badge" style="background:#2f9e44">通过</span><span class="technical-case-name">pytest：test_primary_workflows_click_refresh_and_navigation</span><span class="dur">8.70s · 0 步</span></h2><section class="outcome-card"><div><b>测试目的</b><span>测试数据、执行、报告和缺陷中心核心按钮可用</span></div><div><b>执行前置</b><span>管理员已登录，隔离数据和模拟执行接口可用</span></div><div><b>整条用例预期</b><span>保存、刷新、启动、停止、报告查看和缺陷跳转均产生正确状态变化</span></div><div><b>实际结果</b><span>业务结果符合预期：保存、刷新、启动、停止、报告查看和缺陷跳转均产生正确状态变化。</span></div></section><details class="case-steps"><summary>执行过程与截图（0 步）</summary><div class="step-list"></div></details><details class="technical-details"><summary>技术执行日志（研发排查）</summary><pre>[23:59:41.196 +   8.70s] 用例结束：passed，pytest 阶段耗时 8.70s</pre></details></section>
+<div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="截图预览"><button type="button" class="lightbox-close" aria-label="关闭截图预览">×</button><img alt="截图大图"><div class="lightbox-caption"></div></div>
+<script>
+(()=>{const input=document.querySelector('#report-search'),buttons=[...document.querySelectorAll('[data-filter]')],lightbox=document.querySelector('#image-lightbox'),lightboxImage=lightbox.querySelector('img'),caption=lightbox.querySelector('.lightbox-caption'),closeButton=lightbox.querySelector('.lightbox-close');let status='all';function apply(){const query=input.value.trim().toLowerCase();document.querySelectorAll('[data-report-item]').forEach(item=>{const okStatus=status==='all'||item.dataset.status===status;const okText=!query||(item.dataset.search||'').includes(query);item.classList.toggle('filtered',!(okStatus&&okText));})}function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImage.removeAttribute('src');document.body.style.overflow='';}async function copy(text){let copied=false;if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);copied=true}catch{copied=false}}if(!copied){const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.left='-9999px';area.style.opacity='0';document.body.append(area);area.select();area.setSelectionRange(0,area.value.length);try{copied=document.execCommand('copy')}catch{copied=false}area.remove()}if(!copied)throw new Error('copy failed');}input.addEventListener('input',apply);buttons.forEach(button=>button.addEventListener('click',()=>{status=button.dataset.filter;buttons.forEach(item=>item.classList.toggle('active',item===button));apply();}));document.querySelectorAll('[data-expand]').forEach(button=>button.addEventListener('click',()=>{const open=button.dataset.expand==='open';document.querySelectorAll('.case-steps,.step-detail').forEach(detail=>detail.open=open);}));document.addEventListener('click',event=>{const button=event.target.closest('[data-lightbox]');if(!button)return;event.preventDefault();const image=button.querySelector('img');lightboxImage.src=image.currentSrc||image.src;lightboxImage.alt=image.alt;caption.textContent=image.alt;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeButton.focus();});closeButton.addEventListener('click',closeLightbox);lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&lightbox.classList.contains('open'))closeLightbox();});document.querySelectorAll('[data-copy-target]').forEach(button=>button.addEventListener('click',async()=>{const text=document.getElementById(button.dataset.copyTarget).textContent;try{await copy(text);const old=button.textContent;button.textContent='已复制';setTimeout(()=>button.textContent=old,1500);}catch{button.textContent='请手动复制';}}));})();
+</script>
+</body></html>
